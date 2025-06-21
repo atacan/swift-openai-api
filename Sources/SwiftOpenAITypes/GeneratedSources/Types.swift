@@ -54061,19 +54061,19 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json`.
                     @frozen public enum jsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case1`.
-                        case CreateTranscriptionResponseJson(Components.Schemas.CreateTranscriptionResponseJson)
-                        /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case2`.
                         case CreateTranscriptionResponseVerboseJson(Components.Schemas.CreateTranscriptionResponseVerboseJson)
+                        /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case2`.
+                        case CreateTranscriptionResponseJson(Components.Schemas.CreateTranscriptionResponseJson)
                         public init(from decoder: any Decoder) throws {
                             var errors: [any Error] = []
                             do {
-                                self = .CreateTranscriptionResponseJson(try .init(from: decoder))
+                                self = .CreateTranscriptionResponseVerboseJson(try .init(from: decoder))
                                 return
                             } catch {
                                 errors.append(error)
                             }
                             do {
-                                self = .CreateTranscriptionResponseVerboseJson(try .init(from: decoder))
+                                self = .CreateTranscriptionResponseJson(try .init(from: decoder))
                                 return
                             } catch {
                                 errors.append(error)
@@ -54086,9 +54086,9 @@ public enum Operations {
                         }
                         public func encode(to encoder: any Encoder) throws {
                             switch self {
-                            case let .CreateTranscriptionResponseJson(value):
-                                try value.encode(to: encoder)
                             case let .CreateTranscriptionResponseVerboseJson(value):
+                                try value.encode(to: encoder)
+                            case let .CreateTranscriptionResponseJson(value):
                                 try value.encode(to: encoder)
                             }
                         }
@@ -54126,6 +54126,25 @@ public enum Operations {
                             default:
                                 try throwUnexpectedResponseBody(
                                     expectedContent: "text/event-stream",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/text\/plain`.
+                    case plainText(OpenAPIRuntime.HTTPBody)
+                    /// The associated value of the enum case if `self` is `.plainText`.
+                    ///
+                    /// - Throws: An error if `self` is not `.plainText`.
+                    /// - SeeAlso: `.plainText`.
+                    public var plainText: OpenAPIRuntime.HTTPBody {
+                        get throws {
+                            switch self {
+                            case let .plainText(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "text/plain",
                                     body: self
                                 )
                             }
@@ -54605,6 +54624,7 @@ public enum Operations {
         @frozen public enum AcceptableContentType: AcceptableProtocol {
             case json
             case text_event_hyphen_stream
+            case plainText
             case plain_text
             case other(Swift.String)
             public init?(rawValue: Swift.String) {
@@ -54613,6 +54633,8 @@ public enum Operations {
                     self = .json
                 case "text/event-stream":
                     self = .text_event_hyphen_stream
+                case "text/plain":
+                    self = .plainText
                 case "plain/text":
                     self = .plain_text
                 default:
@@ -54627,6 +54649,8 @@ public enum Operations {
                     return "application/json"
                 case .text_event_hyphen_stream:
                     return "text/event-stream"
+                case .plainText:
+                    return "text/plain"
                 case .plain_text:
                     return "plain/text"
                 }
@@ -54635,6 +54659,7 @@ public enum Operations {
                 [
                     .json,
                     .text_event_hyphen_stream,
+                    .plainText,
                     .plain_text
                 ]
             }
