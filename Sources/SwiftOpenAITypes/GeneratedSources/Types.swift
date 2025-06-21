@@ -30730,6 +30730,8 @@ public enum Components {
             public var value11: Components.Schemas.RealtimeClientEventSessionUpdate?
             /// - Remark: Generated from `#/components/schemas/RealtimeClientEvent/value12`.
             public var value12: Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate?
+            /// - Remark: Generated from `#/components/schemas/RealtimeClientEvent/value13`.
+            public var value13: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated?
             /// Creates a new `RealtimeClientEvent`.
             ///
             /// - Parameters:
@@ -30745,6 +30747,7 @@ public enum Components {
             ///   - value10:
             ///   - value11:
             ///   - value12:
+            ///   - value13:
             public init(
                 value1: Components.Schemas.RealtimeClientEventConversationItemCreate? = nil,
                 value2: Components.Schemas.RealtimeClientEventConversationItemDelete? = nil,
@@ -30757,7 +30760,8 @@ public enum Components {
                 value9: Components.Schemas.RealtimeClientEventResponseCancel? = nil,
                 value10: Components.Schemas.RealtimeClientEventResponseCreate? = nil,
                 value11: Components.Schemas.RealtimeClientEventSessionUpdate? = nil,
-                value12: Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate? = nil
+                value12: Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate? = nil,
+                value13: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated? = nil
             ) {
                 self.value1 = value1
                 self.value2 = value2
@@ -30771,6 +30775,7 @@ public enum Components {
                 self.value10 = value10
                 self.value11 = value11
                 self.value12 = value12
+                self.value13 = value13
             }
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
@@ -30834,6 +30839,11 @@ public enum Components {
                 } catch {
                     errors.append(error)
                 }
+                do {
+                    self.value13 = try .init(from: decoder)
+                } catch {
+                    errors.append(error)
+                }
                 try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
                     [
                         self.value1,
@@ -30847,7 +30857,8 @@ public enum Components {
                         self.value9,
                         self.value10,
                         self.value11,
-                        self.value12
+                        self.value12,
+                        self.value13
                     ],
                     type: Self.self,
                     codingPath: decoder.codingPath,
@@ -30867,6 +30878,7 @@ public enum Components {
                 try self.value10?.encode(to: encoder)
                 try self.value11?.encode(to: encoder)
                 try self.value12?.encode(to: encoder)
+                try self.value13?.encode(to: encoder)
             }
         }
         /// Add a new Item to the Conversation's context, including messages, function 
