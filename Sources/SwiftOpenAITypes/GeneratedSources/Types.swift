@@ -51812,10 +51812,10 @@ public enum Components {
         ///
         /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent`.
         @frozen public enum RealtimeClientTranscriptionSessionEvent: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent/RealtimeClientEventTranscriptionSessionUpdate`.
-            case RealtimeClientEventTranscriptionSessionUpdate(Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate)
             /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent/RealtimeServerEventTranscriptionSessionCreated`.
-            case RealtimeServerEventTranscriptionSessionCreated(Components.Schemas.RealtimeServerEventTranscriptionSessionCreated)
+            case transcription_session_period_created(Components.Schemas.RealtimeServerEventTranscriptionSessionCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent/RealtimeClientEventTranscriptionSessionUpdate`.
+            case transcription_session_period_updated(Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate)
             public enum CodingKeys: String, CodingKey {
                 case _type = "type"
             }
@@ -51826,10 +51826,10 @@ public enum Components {
                     forKey: ._type
                 )
                 switch discriminator {
-                case "RealtimeClientEventTranscriptionSessionUpdate", "#/components/schemas/RealtimeClientEventTranscriptionSessionUpdate":
-                    self = .RealtimeClientEventTranscriptionSessionUpdate(try .init(from: decoder))
-                case "RealtimeServerEventTranscriptionSessionCreated", "#/components/schemas/RealtimeServerEventTranscriptionSessionCreated":
-                    self = .RealtimeServerEventTranscriptionSessionCreated(try .init(from: decoder))
+                case "transcription_session.created":
+                    self = .transcription_session_period_created(try .init(from: decoder))
+                case "transcription_session.updated":
+                    self = .transcription_session_period_updated(try .init(from: decoder))
                 default:
                     throw Swift.DecodingError.unknownOneOfDiscriminator(
                         discriminatorKey: CodingKeys._type,
@@ -51840,9 +51840,9 @@ public enum Components {
             }
             public func encode(to encoder: any Encoder) throws {
                 switch self {
-                case let .RealtimeClientEventTranscriptionSessionUpdate(value):
+                case let .transcription_session_period_created(value):
                     try value.encode(to: encoder)
-                case let .RealtimeServerEventTranscriptionSessionCreated(value):
+                case let .transcription_session_period_updated(value):
                     try value.encode(to: encoder)
                 }
             }
