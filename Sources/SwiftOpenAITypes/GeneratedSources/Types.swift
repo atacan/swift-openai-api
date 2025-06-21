@@ -31132,7 +31132,7 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/RealtimeClientEventInputAudioBufferAppend/audio`.
-            public var audio: Swift.String
+            public var audio: OpenAPIRuntime.Base64EncodedData
             /// Creates a new `RealtimeClientEventInputAudioBufferAppend`.
             ///
             /// - Parameters:
@@ -31142,7 +31142,7 @@ public enum Components {
             public init(
                 event_id: Swift.String? = nil,
                 _type: Components.Schemas.RealtimeClientEventInputAudioBufferAppend._typePayload,
-                audio: Swift.String
+                audio: OpenAPIRuntime.Base64EncodedData
             ) {
                 self.event_id = event_id
                 self._type = _type
