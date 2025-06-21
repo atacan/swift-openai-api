@@ -32748,6 +32748,8 @@ public enum Components {
             public var value33: Components.Schemas.RealtimeServerEventOutputAudioBufferStopped?
             /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/value34`.
             public var value34: Components.Schemas.RealtimeServerEventOutputAudioBufferCleared?
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/value35`.
+            public var value35: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated?
             /// Creates a new `RealtimeServerEvent`.
             ///
             /// - Parameters:
@@ -32785,6 +32787,7 @@ public enum Components {
             ///   - value32:
             ///   - value33:
             ///   - value34:
+            ///   - value35:
             public init(
                 value1: Components.Schemas.RealtimeServerEventConversationCreated? = nil,
                 value2: Components.Schemas.RealtimeServerEventConversationItemCreated? = nil,
@@ -32819,7 +32822,8 @@ public enum Components {
                 value31: Components.Schemas.RealtimeServerEventTranscriptionSessionUpdated? = nil,
                 value32: Components.Schemas.RealtimeServerEventOutputAudioBufferStarted? = nil,
                 value33: Components.Schemas.RealtimeServerEventOutputAudioBufferStopped? = nil,
-                value34: Components.Schemas.RealtimeServerEventOutputAudioBufferCleared? = nil
+                value34: Components.Schemas.RealtimeServerEventOutputAudioBufferCleared? = nil,
+                value35: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated? = nil
             ) {
                 self.value1 = value1
                 self.value2 = value2
@@ -32855,6 +32859,7 @@ public enum Components {
                 self.value32 = value32
                 self.value33 = value33
                 self.value34 = value34
+                self.value35 = value35
             }
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
@@ -33028,6 +33033,11 @@ public enum Components {
                 } catch {
                     errors.append(error)
                 }
+                do {
+                    self.value35 = try .init(from: decoder)
+                } catch {
+                    errors.append(error)
+                }
                 try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
                     [
                         self.value1,
@@ -33063,7 +33073,8 @@ public enum Components {
                         self.value31,
                         self.value32,
                         self.value33,
-                        self.value34
+                        self.value34,
+                        self.value35
                     ],
                     type: Self.self,
                     codingPath: decoder.codingPath,
@@ -33105,6 +33116,7 @@ public enum Components {
                 try self.value32?.encode(to: encoder)
                 try self.value33?.encode(to: encoder)
                 try self.value34?.encode(to: encoder)
+                try self.value35?.encode(to: encoder)
             }
         }
         /// Returned when a conversation is created. Emitted right after session creation.
@@ -51810,11 +51822,11 @@ public enum Components {
         /// A realtime client event.
         ///
         ///
-        /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent`.
-        @frozen public enum RealtimeClientTranscriptionSessionEvent: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent/RealtimeServerEventTranscriptionSessionCreated`.
+        /// - Remark: Generated from `#/components/schemas/WSTranscriptionEvent`.
+        @frozen public enum WSTranscriptionEvent: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WSTranscriptionEvent/RealtimeServerEventTranscriptionSessionCreated`.
             case transcription_session_period_created(Components.Schemas.RealtimeServerEventTranscriptionSessionCreated)
-            /// - Remark: Generated from `#/components/schemas/RealtimeClientTranscriptionSessionEvent/RealtimeClientEventTranscriptionSessionUpdate`.
+            /// - Remark: Generated from `#/components/schemas/WSTranscriptionEvent/RealtimeClientEventTranscriptionSessionUpdate`.
             case transcription_session_period_updated(Components.Schemas.RealtimeClientEventTranscriptionSessionUpdate)
             public enum CodingKeys: String, CodingKey {
                 case _type = "type"
