@@ -37575,7 +37575,7 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/RealtimeTranscriptionSessionCreateResponse/client_secret`.
-            public var client_secret: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.client_secretPayload
+            public var client_secret: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.client_secretPayload?
             /// - Remark: Generated from `#/components/schemas/RealtimeTranscriptionSessionCreateResponse/modalitiesPayload`.
             @frozen public enum modalitiesPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case text = "text"
@@ -37730,7 +37730,7 @@ public enum Components {
             ///   - input_audio_transcription: Configuration of the transcription model.
             ///   - turn_detection: Configuration for turn detection. Can be set to `null` to turn off. Server 
             public init(
-                client_secret: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.client_secretPayload,
+                client_secret: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.client_secretPayload? = nil,
                 modalities: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.modalitiesPayload? = nil,
                 input_audio_format: Swift.String? = nil,
                 input_audio_transcription: Components.Schemas.RealtimeTranscriptionSessionCreateResponse.input_audio_transcriptionPayload? = nil,
