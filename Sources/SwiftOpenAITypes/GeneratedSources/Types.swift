@@ -4433,8 +4433,14 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `POST /videos`.
     /// - Remark: Generated from `#/paths//videos/post(createVideo)`.
-    public func createVideo(headers: Operations.createVideo.Input.Headers = .init()) async throws -> Operations.createVideo.Output {
-        try await createVideo(Operations.createVideo.Input(headers: headers))
+    public func createVideo(
+        headers: Operations.createVideo.Input.Headers = .init(),
+        body: Operations.createVideo.Input.Body
+    ) async throws -> Operations.createVideo.Output {
+        try await createVideo(Operations.createVideo.Input(
+            headers: headers,
+            body: body
+        ))
     }
     /// Retrieve video
     ///
@@ -4491,11 +4497,13 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//videos/{video_id}/remix/post(CreateVideoRemix)`.
     public func CreateVideoRemix(
         path: Operations.CreateVideoRemix.Input.Path,
-        headers: Operations.CreateVideoRemix.Input.Headers = .init()
+        headers: Operations.CreateVideoRemix.Input.Headers = .init(),
+        body: Operations.CreateVideoRemix.Input.Body
     ) async throws -> Operations.CreateVideoRemix.Output {
         try await CreateVideoRemix(Operations.CreateVideoRemix.Input(
             path: path,
-            headers: headers
+            headers: headers,
+            body: body
         ))
     }
     /// Get input token counts
@@ -63022,6 +63030,7 @@ public enum Components {
                 case display_height
             }
         }
+        ///
         ///
         ///
         ///             Control how much effort the model will exert to match the style and features, especially facial features, of input images. This parameter is only supported for `gpt-image-1`. Unsupported for `gpt-image-1-mini`. Supports `high` and `low`. Defaults to `low`.
@@ -128796,12 +128805,25 @@ public enum Operations {
                 }
             }
             public var headers: Operations.createVideo.Input.Headers
+            /// - Remark: Generated from `#/paths/videos/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/videos/POST/requestBody/content/multipart\/form-data`.
+                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.CreateVideoBody>)
+                /// - Remark: Generated from `#/paths/videos/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.CreateVideoBody)
+            }
+            public var body: Operations.createVideo.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - headers:
-            public init(headers: Operations.createVideo.Input.Headers = .init()) {
+            ///   - body:
+            public init(
+                headers: Operations.createVideo.Input.Headers = .init(),
+                body: Operations.createVideo.Input.Body
+            ) {
                 self.headers = headers
+                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -129830,17 +129852,28 @@ public enum Operations {
                 }
             }
             public var headers: Operations.CreateVideoRemix.Input.Headers
+            /// - Remark: Generated from `#/paths/videos/{video_id}/remix/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/videos/{video_id}/remix/POST/requestBody/content/multipart\/form-data`.
+                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.CreateVideoRemixBody>)
+                /// - Remark: Generated from `#/paths/videos/{video_id}/remix/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.CreateVideoRemixBody)
+            }
+            public var body: Operations.CreateVideoRemix.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - headers:
+            ///   - body:
             public init(
                 path: Operations.CreateVideoRemix.Input.Path,
-                headers: Operations.CreateVideoRemix.Input.Headers = .init()
+                headers: Operations.CreateVideoRemix.Input.Headers = .init(),
+                body: Operations.CreateVideoRemix.Input.Body
             ) {
                 self.path = path
                 self.headers = headers
+                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
