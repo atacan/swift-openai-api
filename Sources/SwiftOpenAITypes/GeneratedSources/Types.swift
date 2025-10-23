@@ -13442,7 +13442,58 @@ public enum Components {
                 ///
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateChatCompletionRequest/value2/prediction`.
-                public var prediction: Components.Schemas.PredictionContent?
+                public struct predictionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateChatCompletionRequest/value2/prediction/value1`.
+                    public var value1: Components.Schemas.PredictionContent?
+                    /// - Remark: Generated from `#/components/schemas/CreateChatCompletionRequest/value2/prediction/value2`.
+                    public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                    /// Creates a new `predictionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    ///   - value2:
+                    public init(
+                        value1: Components.Schemas.PredictionContent? = nil,
+                        value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                    ) {
+                        self.value1 = value1
+                        self.value2 = value2
+                    }
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self.value1 = try .init(from: decoder)
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self.value2 = try .init(from: decoder)
+                        } catch {
+                            errors.append(error)
+                        }
+                        try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                            [
+                                self.value1,
+                                self.value2
+                            ],
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        try self.value1?.encode(to: encoder)
+                        try self.value2?.encode(to: encoder)
+                    }
+                }
+                /// Configuration for a [Predicted Output](https://platform.openai.com/docs/guides/predicted-outputs),
+                /// which can greatly improve response times when large parts of the model
+                /// response are known ahead of time. This is most common when you are
+                /// regenerating a file with only minor changes to most of the content.
+                ///
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateChatCompletionRequest/value2/prediction`.
+                public var prediction: Components.Schemas.CreateChatCompletionRequest.Value2Payload.predictionPayload?
                 /// This feature is in Beta.
                 /// If specified, our system will make a best effort to sample deterministically, such that repeated requests with the same `seed` and parameters should return the same result.
                 /// Determinism is not guaranteed, and you should refer to the `system_fingerprint` response parameter to monitor changes in the backend.
@@ -13649,7 +13700,7 @@ public enum Components {
                     logprobs: Swift.Bool? = nil,
                     max_tokens: Swift.Int? = nil,
                     n: Swift.Int? = nil,
-                    prediction: Components.Schemas.PredictionContent? = nil,
+                    prediction: Components.Schemas.CreateChatCompletionRequest.Value2Payload.predictionPayload? = nil,
                     seed: Swift.Int? = nil,
                     stream_options: Components.Schemas.ChatCompletionStreamOptions? = nil,
                     tools: Components.Schemas.CreateChatCompletionRequest.Value2Payload.toolsPayload? = nil,
@@ -13969,12 +14020,47 @@ public enum Components {
                 ///
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/finish_reason`.
-                @frozen public enum finish_reasonPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case stop = "stop"
-                    case length = "length"
-                    case tool_calls = "tool_calls"
-                    case content_filter = "content_filter"
-                    case function_call = "function_call"
+                @frozen public enum finish_reasonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/finish_reason/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case stop = "stop"
+                        case length = "length"
+                        case tool_calls = "tool_calls"
+                        case content_filter = "content_filter"
+                        case function_call = "function_call"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/finish_reason/case1`.
+                    case case1(Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.finish_reasonPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/finish_reason/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
                 }
                 /// The reason the model stopped generating tokens. This will be `stop` if the model hit a natural stop point or a provided stop sequence,
                 /// `length` if the maximum number of tokens specified in the request was reached,
@@ -13983,7 +14069,7 @@ public enum Components {
                 ///
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/finish_reason`.
-                public var finish_reason: Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.finish_reasonPayload?
+                public var finish_reason: Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.finish_reasonPayload
                 /// The index of the choice in the list of choices.
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/choicesPayload/index`.
@@ -13998,7 +14084,7 @@ public enum Components {
                 public init(
                     delta: Components.Schemas.ChatCompletionStreamResponseDelta,
                     logprobs: Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.logprobsPayload? = nil,
-                    finish_reason: Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.finish_reasonPayload? = nil,
+                    finish_reason: Components.Schemas.CreateChatCompletionStreamResponse.choicesPayloadPayload.finish_reasonPayload,
                     index: Swift.Int
                 ) {
                     self.delta = delta
@@ -14063,7 +14149,62 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/usage`.
-            public var usage: Components.Schemas.CompletionUsage?
+            public struct usagePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/usage/value1`.
+                public var value1: Components.Schemas.CompletionUsage?
+                /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/usage/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `usagePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.CompletionUsage? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// An optional field that will only be present when you set
+            /// `stream_options: {"include_usage": true}` in your request. When present, it
+            /// contains a null value **except for the last chunk** which contains the
+            /// token usage statistics for the entire request.
+            ///
+            /// **NOTE:** If the stream is interrupted or cancelled, you may not
+            /// receive the final usage chunk which contains the total token usage for
+            /// the request.
+            ///
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateChatCompletionStreamResponse/usage`.
+            public var usage: Components.Schemas.CreateChatCompletionStreamResponse.usagePayload?
             /// Creates a new `CreateChatCompletionStreamResponse`.
             ///
             /// - Parameters:
@@ -14083,7 +14224,7 @@ public enum Components {
                 service_tier: Components.Schemas.ServiceTier? = nil,
                 system_fingerprint: Swift.String? = nil,
                 object: Components.Schemas.CreateChatCompletionStreamResponse.objectPayload,
-                usage: Components.Schemas.CompletionUsage? = nil
+                usage: Components.Schemas.CreateChatCompletionStreamResponse.usagePayload? = nil
             ) {
                 self.id = id
                 self.choices = choices
@@ -14171,6 +14312,8 @@ public enum Components {
                 case case3([Swift.Int])
                 /// - Remark: Generated from `#/components/schemas/CreateCompletionRequest/prompt/case4`.
                 case case4([[Swift.Int]])
+                /// - Remark: Generated from `#/components/schemas/CreateCompletionRequest/prompt/case5`.
+                case case5(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -14197,6 +14340,12 @@ public enum Components {
                     } catch {
                         errors.append(error)
                     }
+                    do {
+                        self = .case5(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
                     throw Swift.DecodingError.failedToDecodeOneOfSchema(
                         type: Self.self,
                         codingPath: decoder.codingPath,
@@ -14213,6 +14362,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .case4(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case5(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -14222,7 +14373,7 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCompletionRequest/prompt`.
-            public var prompt: Components.Schemas.CreateCompletionRequest.promptPayload?
+            public var prompt: Components.Schemas.CreateCompletionRequest.promptPayload
             /// Generates `best_of` completions server-side and returns the "best" (the one with the highest log probability per token). Results cannot be streamed.
             ///
             /// When used with `n`, `best_of` controls the number of candidate completions and `n` specifies how many to return – `best_of` must be greater than `n`.
@@ -14371,7 +14522,7 @@ public enum Components {
             ///   - user: A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#end-user-ids).
             public init(
                 model: Components.Schemas.CreateCompletionRequest.modelPayload,
-                prompt: Components.Schemas.CreateCompletionRequest.promptPayload? = nil,
+                prompt: Components.Schemas.CreateCompletionRequest.promptPayload,
                 best_of: Swift.Int? = nil,
                 echo: Swift.Bool? = nil,
                 frequency_penalty: Swift.Double? = nil,
@@ -16632,24 +16783,127 @@ public enum Components {
             case mask(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.maskPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/background`.
             public struct backgroundPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// Allows to set transparency for the background of the generated image(s).
+                /// This parameter is only supported for `gpt-image-1`. Must be one of
+                /// `transparent`, `opaque` or `auto` (default value). When `auto` is used, the
+                /// model will automatically determine the best background for the image.
+                ///
+                /// If `transparent`, the output format needs to support transparency, so it
+                /// should be set to either `png` (default value) or `webp`.
+                ///
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/background/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/background/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case transparent = "transparent"
+                        case opaque = "opaque"
+                        case auto = "auto"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/background/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageEditRequest.backgroundPayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/background/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.backgroundPayload.bodyPayload
                 /// Creates a new `backgroundPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.backgroundPayload.bodyPayload) {
                     self.body = body
                 }
             }
             case background(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.backgroundPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model`.
             public struct modelPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The model to use for image generation. Only `dall-e-2` and `gpt-image-1` are supported. Defaults to `dall-e-2` unless a parameter specific to `gpt-image-1` is used.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model/content/body/case1`.
+                    case case1(Swift.String)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model/content/body/case2`.
+                    @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case dall_hyphen_e_hyphen_2 = "dall-e-2"
+                        case gpt_hyphen_image_hyphen_1 = "gpt-image-1"
+                        case gpt_hyphen_image_hyphen_1_hyphen_mini = "gpt-image-1-mini"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model/content/body/case2`.
+                    case case2(Components.Schemas.CreateImageEditRequest.modelPayload.bodyPayload.Case2Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/model/content/body/case3`.
+                    case case3(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case3(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case3(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.modelPayload.bodyPayload
                 /// Creates a new `modelPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.modelPayload.bodyPayload) {
                     self.body = body
                 }
             }
@@ -16668,36 +16922,170 @@ public enum Components {
             case n(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.nPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/size`.
             public struct sizePayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The size of the generated images. Must be one of `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto` (default value) for `gpt-image-1`, and one of `256x256`, `512x512`, or `1024x1024` for `dall-e-2`.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/size/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/size/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case _256x256 = "256x256"
+                        case _512x512 = "512x512"
+                        case _1024x1024 = "1024x1024"
+                        case _1536x1024 = "1536x1024"
+                        case _1024x1536 = "1024x1536"
+                        case auto = "auto"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/size/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageEditRequest.sizePayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/size/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.sizePayload.bodyPayload
                 /// Creates a new `sizePayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.sizePayload.bodyPayload) {
                     self.body = body
                 }
             }
             case size(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.sizePayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/response_format`.
             public struct response_formatPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated. This parameter is only supported for `dall-e-2`, as `gpt-image-1` will always return base64-encoded images.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/response_format/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/response_format/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case url = "url"
+                        case b64_json = "b64_json"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/response_format/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageEditRequest.response_formatPayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/response_format/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.response_formatPayload.bodyPayload
                 /// Creates a new `response_formatPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.response_formatPayload.bodyPayload) {
                     self.body = body
                 }
             }
             case response_format(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.response_formatPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/output_format`.
             public struct output_formatPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The format in which the generated images are returned. This parameter is
+                /// only supported for `gpt-image-1`. Must be one of `png`, `jpeg`, or `webp`.
+                /// The default value is `png`.
+                ///
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/output_format/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/output_format/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case png = "png"
+                        case jpeg = "jpeg"
+                        case webp = "webp"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/output_format/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageEditRequest.output_formatPayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/output_format/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.output_formatPayload.bodyPayload
                 /// Creates a new `output_formatPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.output_formatPayload.bodyPayload) {
                     self.body = body
                 }
             }
@@ -16764,12 +17152,58 @@ public enum Components {
             case partial_images(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageEditRequest.partial_imagesPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/quality`.
             public struct qualityPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The quality of the image that will be generated. `high`, `medium` and `low` are only supported for `gpt-image-1`. `dall-e-2` only supports `standard` quality. Defaults to `auto`.
+                ///
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/quality/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/quality/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case standard = "standard"
+                        case low = "low"
+                        case medium = "medium"
+                        case high = "high"
+                        case auto = "auto"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/quality/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageEditRequest.qualityPayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageEditRequest/quality/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageEditRequest.qualityPayload.bodyPayload
                 /// Creates a new `qualityPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageEditRequest.qualityPayload.bodyPayload) {
                     self.body = body
                 }
             }
@@ -16797,6 +17231,8 @@ public enum Components {
                 }
                 /// - Remark: Generated from `#/components/schemas/CreateImageRequest/model/case2`.
                 case case2(Components.Schemas.CreateImageRequest.modelPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/model/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -16807,6 +17243,12 @@ public enum Components {
                     }
                     do {
                         self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -16823,6 +17265,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .case2(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -16843,13 +17287,48 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/quality`.
-            @frozen public enum qualityPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case standard = "standard"
-                case hd = "hd"
-                case low = "low"
-                case medium = "medium"
-                case high = "high"
-                case auto = "auto"
+            @frozen public enum qualityPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/quality/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case standard = "standard"
+                    case hd = "hd"
+                    case low = "low"
+                    case medium = "medium"
+                    case high = "high"
+                    case auto = "auto"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/quality/case1`.
+                case case1(Components.Schemas.CreateImageRequest.qualityPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/quality/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// The quality of the image that will be generated.
             ///
@@ -16864,9 +17343,44 @@ public enum Components {
             /// The format in which generated images with `dall-e-2` and `dall-e-3` are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated. This parameter isn't supported for `gpt-image-1` which will always return base64-encoded images.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/response_format`.
-            @frozen public enum response_formatPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case url = "url"
-                case b64_json = "b64_json"
+            @frozen public enum response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/response_format/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case url = "url"
+                    case b64_json = "b64_json"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/response_format/case1`.
+                case case1(Components.Schemas.CreateImageRequest.response_formatPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/response_format/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// The format in which generated images with `dall-e-2` and `dall-e-3` are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated. This parameter isn't supported for `gpt-image-1` which will always return base64-encoded images.
             ///
@@ -16875,10 +17389,45 @@ public enum Components {
             /// The format in which the generated images are returned. This parameter is only supported for `gpt-image-1`. Must be one of `png`, `jpeg`, or `webp`.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/output_format`.
-            @frozen public enum output_formatPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case png = "png"
-                case jpeg = "jpeg"
-                case webp = "webp"
+            @frozen public enum output_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/output_format/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case png = "png"
+                    case jpeg = "jpeg"
+                    case webp = "webp"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/output_format/case1`.
+                case case1(Components.Schemas.CreateImageRequest.output_formatPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/output_format/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// The format in which the generated images are returned. This parameter is only supported for `gpt-image-1`. Must be one of `png`, `jpeg`, or `webp`.
             ///
@@ -16900,15 +17449,50 @@ public enum Components {
             /// The size of the generated images. Must be one of `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto` (default value) for `gpt-image-1`, one of `256x256`, `512x512`, or `1024x1024` for `dall-e-2`, and one of `1024x1024`, `1792x1024`, or `1024x1792` for `dall-e-3`.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/size`.
-            @frozen public enum sizePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case auto = "auto"
-                case _1024x1024 = "1024x1024"
-                case _1536x1024 = "1536x1024"
-                case _1024x1536 = "1024x1536"
-                case _256x256 = "256x256"
-                case _512x512 = "512x512"
-                case _1792x1024 = "1792x1024"
-                case _1024x1792 = "1024x1792"
+            @frozen public enum sizePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/size/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case auto = "auto"
+                    case _1024x1024 = "1024x1024"
+                    case _1536x1024 = "1536x1024"
+                    case _1024x1536 = "1024x1536"
+                    case _256x256 = "256x256"
+                    case _512x512 = "512x512"
+                    case _1792x1024 = "1792x1024"
+                    case _1024x1792 = "1024x1792"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/size/case1`.
+                case case1(Components.Schemas.CreateImageRequest.sizePayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/size/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// The size of the generated images. Must be one of `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto` (default value) for `gpt-image-1`, one of `256x256`, `512x512`, or `1024x1024` for `dall-e-2`, and one of `1024x1024`, `1792x1024`, or `1024x1792` for `dall-e-3`.
             ///
@@ -16917,9 +17501,44 @@ public enum Components {
             /// Control the content-moderation level for images generated by `gpt-image-1`. Must be either `low` for less restrictive filtering or `auto` (default value).
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/moderation`.
-            @frozen public enum moderationPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case low = "low"
-                case auto = "auto"
+            @frozen public enum moderationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/moderation/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case low = "low"
+                    case auto = "auto"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/moderation/case1`.
+                case case1(Components.Schemas.CreateImageRequest.moderationPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/moderation/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// Control the content-moderation level for images generated by `gpt-image-1`. Must be either `low` for less restrictive filtering or `auto` (default value).
             ///
@@ -16935,10 +17554,45 @@ public enum Components {
             ///
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/background`.
-            @frozen public enum backgroundPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case transparent = "transparent"
-                case opaque = "opaque"
-                case auto = "auto"
+            @frozen public enum backgroundPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/background/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case transparent = "transparent"
+                    case opaque = "opaque"
+                    case auto = "auto"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/background/case1`.
+                case case1(Components.Schemas.CreateImageRequest.backgroundPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/background/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// Allows to set transparency for the background of the generated image(s).
             /// This parameter is only supported for `gpt-image-1`. Must be one of
@@ -16954,9 +17608,44 @@ public enum Components {
             /// The style of the generated images. This parameter is only supported for `dall-e-3`. Must be one of `vivid` or `natural`. Vivid causes the model to lean towards generating hyper-real and dramatic images. Natural causes the model to produce more natural, less hyper-real looking images.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateImageRequest/style`.
-            @frozen public enum stylePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case vivid = "vivid"
-                case natural = "natural"
+            @frozen public enum stylePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/style/case1`.
+                @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case vivid = "vivid"
+                    case natural = "natural"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/style/case1`.
+                case case1(Components.Schemas.CreateImageRequest.stylePayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateImageRequest/style/case2`.
+                case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try value.encode(to: encoder)
+                    }
+                }
             }
             /// The style of the generated images. This parameter is only supported for `dall-e-3`. Must be one of `vivid` or `natural`. Vivid causes the model to lean towards generating hyper-real and dramatic images. Natural causes the model to produce more natural, less hyper-real looking images.
             ///
@@ -17048,12 +17737,63 @@ public enum Components {
             case image(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageVariationRequest.imagePayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model`.
             public struct modelPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The model to use for image generation. Only `dall-e-2` is supported at this time.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model/content/body/case1`.
+                    case case1(Swift.String)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model/content/body/case2`.
+                    @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case dall_hyphen_e_hyphen_2 = "dall-e-2"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model/content/body/case2`.
+                    case case2(Components.Schemas.CreateImageVariationRequest.modelPayload.bodyPayload.Case2Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/model/content/body/case3`.
+                    case case3(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case3(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case3(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageVariationRequest.modelPayload.bodyPayload
                 /// Creates a new `modelPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageVariationRequest.modelPayload.bodyPayload) {
                     self.body = body
                 }
             }
@@ -17072,24 +17812,109 @@ public enum Components {
             case n(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageVariationRequest.nPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/response_format`.
             public struct response_formatPayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/response_format/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/response_format/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case url = "url"
+                        case b64_json = "b64_json"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/response_format/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageVariationRequest.response_formatPayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/response_format/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageVariationRequest.response_formatPayload.bodyPayload
                 /// Creates a new `response_formatPayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageVariationRequest.response_formatPayload.bodyPayload) {
                     self.body = body
                 }
             }
             case response_format(OpenAPIRuntime.MultipartPart<Components.Schemas.CreateImageVariationRequest.response_formatPayload>)
             /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/size`.
             public struct sizePayload: Sendable, Hashable {
-                public var body: OpenAPIRuntime.HTTPBody
+                /// The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/size/content/body`.
+                @frozen public enum bodyPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/size/content/body/case1`.
+                    @frozen public enum Case1Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case _256x256 = "256x256"
+                        case _512x512 = "512x512"
+                        case _1024x1024 = "1024x1024"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/size/content/body/case1`.
+                    case case1(Components.Schemas.CreateImageVariationRequest.sizePayload.bodyPayload.Case1Payload)
+                    /// - Remark: Generated from `#/components/schemas/CreateImageVariationRequest/size/content/body/case2`.
+                    case case2(OpenAPIRuntime.OpenAPIValueContainer)
+                    public init(from decoder: any Decoder) throws {
+                        var errors: [any Error] = []
+                        do {
+                            self = .case1(try decoder.decodeFromSingleValueContainer())
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .case2(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                            type: Self.self,
+                            codingPath: decoder.codingPath,
+                            errors: errors
+                        )
+                    }
+                    public func encode(to encoder: any Encoder) throws {
+                        switch self {
+                        case let .case1(value):
+                            try encoder.encodeToSingleValueContainer(value)
+                        case let .case2(value):
+                            try value.encode(to: encoder)
+                        }
+                    }
+                }
+                public var body: Components.Schemas.CreateImageVariationRequest.sizePayload.bodyPayload
                 /// Creates a new `sizePayload`.
                 ///
                 /// - Parameters:
                 ///   - body:
-                public init(body: OpenAPIRuntime.HTTPBody) {
+                public init(body: Components.Schemas.CreateImageVariationRequest.sizePayload.bodyPayload) {
                     self.body = body
                 }
             }
@@ -18245,6 +19070,8 @@ public enum Components {
                 case case1(Swift.String)
                 /// - Remark: Generated from `#/components/schemas/CreateRunRequest/model/case2`.
                 case AssistantSupportedModels(Components.Schemas.AssistantSupportedModels)
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequest/model/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -18255,6 +19082,12 @@ public enum Components {
                     }
                     do {
                         self = .AssistantSupportedModels(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -18271,6 +19104,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .AssistantSupportedModels(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -18386,7 +19221,52 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/CreateRunRequest/parallel_tool_calls`.
             public var parallel_tool_calls: Components.Schemas.ParallelToolCalls?
             /// - Remark: Generated from `#/components/schemas/CreateRunRequest/response_format`.
-            public var response_format: Components.Schemas.AssistantsApiResponseFormatOption?
+            public struct response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequest/response_format/value1`.
+                public var value1: Components.Schemas.AssistantsApiResponseFormatOption?
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequest/response_format/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `response_formatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.AssistantsApiResponseFormatOption? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateRunRequest/response_format`.
+            public var response_format: Components.Schemas.CreateRunRequest.response_formatPayload?
             /// Creates a new `CreateRunRequest`.
             ///
             /// - Parameters:
@@ -18424,7 +19304,7 @@ public enum Components {
                 truncation_strategy: Components.Schemas.CreateRunRequest.truncation_strategyPayload? = nil,
                 tool_choice: Components.Schemas.CreateRunRequest.tool_choicePayload? = nil,
                 parallel_tool_calls: Components.Schemas.ParallelToolCalls? = nil,
-                response_format: Components.Schemas.AssistantsApiResponseFormatOption? = nil
+                response_format: Components.Schemas.CreateRunRequest.response_formatPayload? = nil
             ) {
                 self.assistant_id = assistant_id
                 self.model = model
@@ -18530,7 +19410,7 @@ public enum Components {
                     forKey: .parallel_tool_calls
                 )
                 self.response_format = try container.decodeIfPresent(
-                    Components.Schemas.AssistantsApiResponseFormatOption.self,
+                    Components.Schemas.CreateRunRequest.response_formatPayload.self,
                     forKey: .response_format
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
@@ -18818,6 +19698,8 @@ public enum Components {
                 }
                 /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/model/case2`.
                 case case2(Components.Schemas.CreateThreadAndRunRequest.modelPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/model/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -18828,6 +19710,12 @@ public enum Components {
                     }
                     do {
                         self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -18844,6 +19732,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .case2(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -19016,7 +19906,52 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/parallel_tool_calls`.
             public var parallel_tool_calls: Components.Schemas.ParallelToolCalls?
             /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/response_format`.
-            public var response_format: Components.Schemas.AssistantsApiResponseFormatOption?
+            public struct response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/response_format/value1`.
+                public var value1: Components.Schemas.AssistantsApiResponseFormatOption?
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/response_format/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `response_formatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.AssistantsApiResponseFormatOption? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequest/response_format`.
+            public var response_format: Components.Schemas.CreateThreadAndRunRequest.response_formatPayload?
             /// Creates a new `CreateThreadAndRunRequest`.
             ///
             /// - Parameters:
@@ -19052,7 +19987,7 @@ public enum Components {
                 truncation_strategy: Components.Schemas.CreateThreadAndRunRequest.truncation_strategyPayload? = nil,
                 tool_choice: Components.Schemas.CreateThreadAndRunRequest.tool_choicePayload? = nil,
                 parallel_tool_calls: Components.Schemas.ParallelToolCalls? = nil,
-                response_format: Components.Schemas.AssistantsApiResponseFormatOption? = nil
+                response_format: Components.Schemas.CreateThreadAndRunRequest.response_formatPayload? = nil
             ) {
                 self.assistant_id = assistant_id
                 self.thread = thread
@@ -19152,7 +20087,7 @@ public enum Components {
                     forKey: .parallel_tool_calls
                 )
                 self.response_format = try container.decodeIfPresent(
-                    Components.Schemas.AssistantsApiResponseFormatOption.self,
+                    Components.Schemas.CreateThreadAndRunRequest.response_formatPayload.self,
                     forKey: .response_format
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
@@ -45532,6 +46467,8 @@ public enum Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/RealtimeSessionCreateRequestGA/tracing/case2`.
                 case case2(Components.Schemas.RealtimeSessionCreateRequestGA.tracingPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/RealtimeSessionCreateRequestGA/tracing/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -45542,6 +46479,12 @@ public enum Components {
                     }
                     do {
                         self = .case2(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -45557,6 +46500,8 @@ public enum Components {
                     case let .case1(value):
                         try encoder.encodeToSingleValueContainer(value)
                     case let .case2(value):
+                        try value.encode(to: encoder)
+                    case let .case3(value):
                         try value.encode(to: encoder)
                     }
                 }
@@ -52602,7 +53547,6 @@ public enum Components {
             /// valid JSON string.
             ///  
             ///
-            ///
             /// - Remark: Generated from `#/components/schemas/RunGraderRequest/model_sample`.
             public var model_sample: Swift.String
             /// Creates a new `RunGraderRequest`.
@@ -53139,7 +54083,52 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/RunObject/parallel_tool_calls`.
             public var parallel_tool_calls: Components.Schemas.ParallelToolCalls
             /// - Remark: Generated from `#/components/schemas/RunObject/response_format`.
-            public var response_format: Components.Schemas.AssistantsApiResponseFormatOption?
+            public struct response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RunObject/response_format/value1`.
+                public var value1: Components.Schemas.AssistantsApiResponseFormatOption?
+                /// - Remark: Generated from `#/components/schemas/RunObject/response_format/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `response_formatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.AssistantsApiResponseFormatOption? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/RunObject/response_format`.
+            public var response_format: Components.Schemas.RunObject.response_formatPayload
             /// Creates a new `RunObject`.
             ///
             /// - Parameters:
@@ -53197,7 +54186,7 @@ public enum Components {
                 truncation_strategy: Components.Schemas.RunObject.truncation_strategyPayload? = nil,
                 tool_choice: Components.Schemas.RunObject.tool_choicePayload? = nil,
                 parallel_tool_calls: Components.Schemas.ParallelToolCalls,
-                response_format: Components.Schemas.AssistantsApiResponseFormatOption? = nil
+                response_format: Components.Schemas.RunObject.response_formatPayload
             ) {
                 self.id = id
                 self.object = object
@@ -55052,6 +56041,8 @@ public enum Components {
             case case1(Swift.String?)
             /// - Remark: Generated from `#/components/schemas/StopConfiguration/case2`.
             case case2([Swift.String])
+            /// - Remark: Generated from `#/components/schemas/StopConfiguration/case3`.
+            case case3(OpenAPIRuntime.OpenAPIValueContainer)
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
                 do {
@@ -55062,6 +56053,12 @@ public enum Components {
                 }
                 do {
                     self = .case2(try decoder.decodeFromSingleValueContainer())
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .case3(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
@@ -55078,6 +56075,8 @@ public enum Components {
                     try encoder.encodeToSingleValueContainer(value)
                 case let .case2(value):
                     try encoder.encodeToSingleValueContainer(value)
+                case let .case3(value):
+                    try value.encode(to: encoder)
                 }
             }
         }
@@ -66937,6 +67936,8 @@ public enum Components {
                 }
                 /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/model/case2`.
                 case case2(Components.Schemas.CreateThreadAndRunRequestWithoutStream.modelPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/model/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -66947,6 +67948,12 @@ public enum Components {
                     }
                     do {
                         self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -66963,6 +67970,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .case2(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -67130,7 +68139,52 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/parallel_tool_calls`.
             public var parallel_tool_calls: Components.Schemas.ParallelToolCalls?
             /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/response_format`.
-            public var response_format: Components.Schemas.AssistantsApiResponseFormatOption?
+            public struct response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/response_format/value1`.
+                public var value1: Components.Schemas.AssistantsApiResponseFormatOption?
+                /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/response_format/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `response_formatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.AssistantsApiResponseFormatOption? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateThreadAndRunRequestWithoutStream/response_format`.
+            public var response_format: Components.Schemas.CreateThreadAndRunRequestWithoutStream.response_formatPayload?
             /// Creates a new `CreateThreadAndRunRequestWithoutStream`.
             ///
             /// - Parameters:
@@ -67164,7 +68218,7 @@ public enum Components {
                 truncation_strategy: Components.Schemas.CreateThreadAndRunRequestWithoutStream.truncation_strategyPayload? = nil,
                 tool_choice: Components.Schemas.CreateThreadAndRunRequestWithoutStream.tool_choicePayload? = nil,
                 parallel_tool_calls: Components.Schemas.ParallelToolCalls? = nil,
-                response_format: Components.Schemas.AssistantsApiResponseFormatOption? = nil
+                response_format: Components.Schemas.CreateThreadAndRunRequestWithoutStream.response_formatPayload? = nil
             ) {
                 self.assistant_id = assistant_id
                 self.thread = thread
@@ -67258,7 +68312,7 @@ public enum Components {
                     forKey: .parallel_tool_calls
                 )
                 self.response_format = try container.decodeIfPresent(
-                    Components.Schemas.AssistantsApiResponseFormatOption.self,
+                    Components.Schemas.CreateThreadAndRunRequestWithoutStream.response_formatPayload.self,
                     forKey: .response_format
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
@@ -67294,6 +68348,8 @@ public enum Components {
                 case case1(Swift.String)
                 /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/model/case2`.
                 case AssistantSupportedModels(Components.Schemas.AssistantSupportedModels)
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/model/case3`.
+                case case3(OpenAPIRuntime.OpenAPIValueContainer)
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
@@ -67304,6 +68360,12 @@ public enum Components {
                     }
                     do {
                         self = .AssistantSupportedModels(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try .init(from: decoder))
                         return
                     } catch {
                         errors.append(error)
@@ -67320,6 +68382,8 @@ public enum Components {
                         try encoder.encodeToSingleValueContainer(value)
                     case let .AssistantSupportedModels(value):
                         try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try value.encode(to: encoder)
                     }
                 }
             }
@@ -67430,7 +68494,52 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/parallel_tool_calls`.
             public var parallel_tool_calls: Components.Schemas.ParallelToolCalls?
             /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/response_format`.
-            public var response_format: Components.Schemas.AssistantsApiResponseFormatOption?
+            public struct response_formatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/response_format/value1`.
+                public var value1: Components.Schemas.AssistantsApiResponseFormatOption?
+                /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/response_format/value2`.
+                public var value2: OpenAPIRuntime.OpenAPIValueContainer?
+                /// Creates a new `response_formatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.AssistantsApiResponseFormatOption? = nil,
+                    value2: OpenAPIRuntime.OpenAPIValueContainer? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self.value1 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self.value2 = try .init(from: decoder)
+                    } catch {
+                        errors.append(error)
+                    }
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateRunRequestWithoutStream/response_format`.
+            public var response_format: Components.Schemas.CreateRunRequestWithoutStream.response_formatPayload?
             /// Creates a new `CreateRunRequestWithoutStream`.
             ///
             /// - Parameters:
@@ -67466,7 +68575,7 @@ public enum Components {
                 truncation_strategy: Components.Schemas.CreateRunRequestWithoutStream.truncation_strategyPayload? = nil,
                 tool_choice: Components.Schemas.CreateRunRequestWithoutStream.tool_choicePayload? = nil,
                 parallel_tool_calls: Components.Schemas.ParallelToolCalls? = nil,
-                response_format: Components.Schemas.AssistantsApiResponseFormatOption? = nil
+                response_format: Components.Schemas.CreateRunRequestWithoutStream.response_formatPayload? = nil
             ) {
                 self.assistant_id = assistant_id
                 self.model = model
@@ -67566,7 +68675,7 @@ public enum Components {
                     forKey: .parallel_tool_calls
                 )
                 self.response_format = try container.decodeIfPresent(
-                    Components.Schemas.AssistantsApiResponseFormatOption.self,
+                    Components.Schemas.CreateRunRequestWithoutStream.response_formatPayload.self,
                     forKey: .response_format
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
