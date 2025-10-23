@@ -19475,11 +19475,11 @@ public enum Components {
             /// The type of task that was run. Always `transcribe`.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/task`.
-            public var task: Components.Schemas.CreateTranscriptionResponseDiarizedJson.taskPayload
+            public var task: Components.Schemas.CreateTranscriptionResponseDiarizedJson.taskPayload?
             /// Duration of the input audio in seconds.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/duration`.
-            public var duration: Swift.Double
+            public var duration: Swift.Double?
             /// The concatenated transcript text for the entire audio input.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/text`.
@@ -19492,10 +19492,10 @@ public enum Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/usage`.
             @frozen public enum usagePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/usage/TranscriptTextUsageTokens`.
-                case TranscriptTextUsageTokens(Components.Schemas.TranscriptTextUsageTokens)
                 /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/usage/TranscriptTextUsageDuration`.
-                case TranscriptTextUsageDuration(Components.Schemas.TranscriptTextUsageDuration)
+                case duration(Components.Schemas.TranscriptTextUsageDuration)
+                /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseDiarizedJson/usage/TranscriptTextUsageTokens`.
+                case tokens(Components.Schemas.TranscriptTextUsageTokens)
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
@@ -19506,10 +19506,10 @@ public enum Components {
                         forKey: ._type
                     )
                     switch discriminator {
-                    case "TranscriptTextUsageTokens", "#/components/schemas/TranscriptTextUsageTokens":
-                        self = .TranscriptTextUsageTokens(try .init(from: decoder))
-                    case "TranscriptTextUsageDuration", "#/components/schemas/TranscriptTextUsageDuration":
-                        self = .TranscriptTextUsageDuration(try .init(from: decoder))
+                    case "duration":
+                        self = .duration(try .init(from: decoder))
+                    case "tokens":
+                        self = .tokens(try .init(from: decoder))
                     default:
                         throw Swift.DecodingError.unknownOneOfDiscriminator(
                             discriminatorKey: CodingKeys._type,
@@ -19520,9 +19520,9 @@ public enum Components {
                 }
                 public func encode(to encoder: any Encoder) throws {
                     switch self {
-                    case let .TranscriptTextUsageTokens(value):
+                    case let .duration(value):
                         try value.encode(to: encoder)
-                    case let .TranscriptTextUsageDuration(value):
+                    case let .tokens(value):
                         try value.encode(to: encoder)
                     }
                 }
@@ -19540,8 +19540,8 @@ public enum Components {
             ///   - segments: Segments of the transcript annotated with timestamps and speaker labels.
             ///   - usage: Token or duration usage statistics for the request.
             public init(
-                task: Components.Schemas.CreateTranscriptionResponseDiarizedJson.taskPayload,
-                duration: Swift.Double,
+                task: Components.Schemas.CreateTranscriptionResponseDiarizedJson.taskPayload? = nil,
+                duration: Swift.Double? = nil,
                 text: Swift.String,
                 segments: [Components.Schemas.TranscriptionDiarizedSegment],
                 usage: Components.Schemas.CreateTranscriptionResponseDiarizedJson.usagePayload? = nil
@@ -70074,11 +70074,19 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json`.
                     @frozen public enum jsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case1`.
-                        case CreateTranscriptionResponseVerboseJson(Components.Schemas.CreateTranscriptionResponseVerboseJson)
+                        case CreateTranscriptionResponseDiarizedJson(Components.Schemas.CreateTranscriptionResponseDiarizedJson)
                         /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case2`.
+                        case CreateTranscriptionResponseVerboseJson(Components.Schemas.CreateTranscriptionResponseVerboseJson)
+                        /// - Remark: Generated from `#/paths/audio/transcriptions/POST/responses/200/content/json/case3`.
                         case CreateTranscriptionResponseJson(Components.Schemas.CreateTranscriptionResponseJson)
                         public init(from decoder: any Decoder) throws {
                             var errors: [any Error] = []
+                            do {
+                                self = .CreateTranscriptionResponseDiarizedJson(try .init(from: decoder))
+                                return
+                            } catch {
+                                errors.append(error)
+                            }
                             do {
                                 self = .CreateTranscriptionResponseVerboseJson(try .init(from: decoder))
                                 return
@@ -70099,6 +70107,8 @@ public enum Operations {
                         }
                         public func encode(to encoder: any Encoder) throws {
                             switch self {
+                            case let .CreateTranscriptionResponseDiarizedJson(value):
+                                try value.encode(to: encoder)
                             case let .CreateTranscriptionResponseVerboseJson(value):
                                 try value.encode(to: encoder)
                             case let .CreateTranscriptionResponseJson(value):
