@@ -42000,34 +42000,310 @@ public enum Components {
         ///
         ///
         /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent`.
-        public struct RealtimeServerEvent: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/value1`.
-            public var value1: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated?
-            /// Creates a new `RealtimeServerEvent`.
-            ///
-            /// - Parameters:
-            ///   - value1:
-            public init(value1: Components.Schemas.RealtimeServerEventTranscriptionSessionCreated? = nil) {
-                self.value1 = value1
+        @frozen public enum RealtimeServerEvent: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationCreated`.
+            case conversation_period_created(Components.Schemas.RealtimeServerEventConversationCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemAdded`.
+            case conversation_period_item_period_added(Components.Schemas.RealtimeServerEventConversationItemAdded)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemCreated`.
+            case conversation_period_item_period_created(Components.Schemas.RealtimeServerEventConversationItemCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemDeleted`.
+            case conversation_period_item_period_deleted(Components.Schemas.RealtimeServerEventConversationItemDeleted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemDone`.
+            case conversation_period_item_period_done(Components.Schemas.RealtimeServerEventConversationItemDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemInputAudioTranscriptionCompleted`.
+            case conversation_period_item_period_input_audio_transcription_period_completed(Components.Schemas.RealtimeServerEventConversationItemInputAudioTranscriptionCompleted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemInputAudioTranscriptionDelta`.
+            case conversation_period_item_period_input_audio_transcription_period_delta(Components.Schemas.RealtimeServerEventConversationItemInputAudioTranscriptionDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemInputAudioTranscriptionFailed`.
+            case conversation_period_item_period_input_audio_transcription_period_failed(Components.Schemas.RealtimeServerEventConversationItemInputAudioTranscriptionFailed)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemInputAudioTranscriptionSegment`.
+            case conversation_period_item_period_input_audio_transcription_period_segment(Components.Schemas.RealtimeServerEventConversationItemInputAudioTranscriptionSegment)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemRetrieved`.
+            case conversation_period_item_period_retrieved(Components.Schemas.RealtimeServerEventConversationItemRetrieved)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventConversationItemTruncated`.
+            case conversation_period_item_period_truncated(Components.Schemas.RealtimeServerEventConversationItemTruncated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventError`.
+            case error(Components.Schemas.RealtimeServerEventError)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventInputAudioBufferCleared`.
+            case input_audio_buffer_period_cleared(Components.Schemas.RealtimeServerEventInputAudioBufferCleared)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventInputAudioBufferCommitted`.
+            case input_audio_buffer_period_committed(Components.Schemas.RealtimeServerEventInputAudioBufferCommitted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventInputAudioBufferSpeechStarted`.
+            case input_audio_buffer_period_speech_started(Components.Schemas.RealtimeServerEventInputAudioBufferSpeechStarted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventInputAudioBufferSpeechStopped`.
+            case input_audio_buffer_period_speech_stopped(Components.Schemas.RealtimeServerEventInputAudioBufferSpeechStopped)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventInputAudioBufferTimeoutTriggered`.
+            case input_audio_buffer_period_timeout_triggered(Components.Schemas.RealtimeServerEventInputAudioBufferTimeoutTriggered)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventMCPListToolsCompleted`.
+            case mcp_list_tools_period_completed(Components.Schemas.RealtimeServerEventMCPListToolsCompleted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventMCPListToolsFailed`.
+            case mcp_list_tools_period_failed(Components.Schemas.RealtimeServerEventMCPListToolsFailed)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventMCPListToolsInProgress`.
+            case mcp_list_tools_period_in_progress(Components.Schemas.RealtimeServerEventMCPListToolsInProgress)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventOutputAudioBufferCleared`.
+            case output_audio_buffer_period_cleared(Components.Schemas.RealtimeServerEventOutputAudioBufferCleared)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventOutputAudioBufferStarted`.
+            case output_audio_buffer_period_started(Components.Schemas.RealtimeServerEventOutputAudioBufferStarted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventOutputAudioBufferStopped`.
+            case output_audio_buffer_period_stopped(Components.Schemas.RealtimeServerEventOutputAudioBufferStopped)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventRateLimitsUpdated`.
+            case rate_limits_period_updated(Components.Schemas.RealtimeServerEventRateLimitsUpdated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseContentPartAdded`.
+            case response_period_content_part_period_added(Components.Schemas.RealtimeServerEventResponseContentPartAdded)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseContentPartDone`.
+            case response_period_content_part_period_done(Components.Schemas.RealtimeServerEventResponseContentPartDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseCreated`.
+            case response_period_created(Components.Schemas.RealtimeServerEventResponseCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseDone`.
+            case response_period_done(Components.Schemas.RealtimeServerEventResponseDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseFunctionCallArgumentsDelta`.
+            case response_period_function_call_arguments_period_delta(Components.Schemas.RealtimeServerEventResponseFunctionCallArgumentsDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseFunctionCallArgumentsDone`.
+            case response_period_function_call_arguments_period_done(Components.Schemas.RealtimeServerEventResponseFunctionCallArgumentsDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseMCPCallArgumentsDelta`.
+            case response_period_mcp_call_arguments_period_delta(Components.Schemas.RealtimeServerEventResponseMCPCallArgumentsDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseMCPCallArgumentsDone`.
+            case response_period_mcp_call_arguments_period_done(Components.Schemas.RealtimeServerEventResponseMCPCallArgumentsDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseMCPCallCompleted`.
+            case response_period_mcp_call_period_completed(Components.Schemas.RealtimeServerEventResponseMCPCallCompleted)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseMCPCallFailed`.
+            case response_period_mcp_call_period_failed(Components.Schemas.RealtimeServerEventResponseMCPCallFailed)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseMCPCallInProgress`.
+            case response_period_mcp_call_period_in_progress(Components.Schemas.RealtimeServerEventResponseMCPCallInProgress)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseAudioTranscriptDelta`.
+            case response_period_output_audio_transcript_period_delta(Components.Schemas.RealtimeServerEventResponseAudioTranscriptDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseAudioTranscriptDone`.
+            case response_period_output_audio_transcript_period_done(Components.Schemas.RealtimeServerEventResponseAudioTranscriptDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseAudioDelta`.
+            case response_period_output_audio_period_delta(Components.Schemas.RealtimeServerEventResponseAudioDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseAudioDone`.
+            case response_period_output_audio_period_done(Components.Schemas.RealtimeServerEventResponseAudioDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseOutputItemAdded`.
+            case response_period_output_item_period_added(Components.Schemas.RealtimeServerEventResponseOutputItemAdded)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseOutputItemDone`.
+            case response_period_output_item_period_done(Components.Schemas.RealtimeServerEventResponseOutputItemDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseTextDelta`.
+            case response_period_output_text_period_delta(Components.Schemas.RealtimeServerEventResponseTextDelta)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventResponseTextDone`.
+            case response_period_output_text_period_done(Components.Schemas.RealtimeServerEventResponseTextDone)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventSessionCreated`.
+            case session_period_created(Components.Schemas.RealtimeServerEventSessionCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventSessionUpdated`.
+            case session_period_updated(Components.Schemas.RealtimeServerEventSessionUpdated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventTranscriptionSessionCreated`.
+            case transcription_session_period_created(Components.Schemas.RealtimeServerEventTranscriptionSessionCreated)
+            /// - Remark: Generated from `#/components/schemas/RealtimeServerEvent/RealtimeServerEventTranscriptionSessionUpdated`.
+            case transcription_session_period_updated(Components.Schemas.RealtimeServerEventTranscriptionSessionUpdated)
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
             }
             public init(from decoder: any Decoder) throws {
-                var errors: [any Error] = []
-                do {
-                    self.value1 = try .init(from: decoder)
-                } catch {
-                    errors.append(error)
-                }
-                try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
-                    [
-                        self.value1
-                    ],
-                    type: Self.self,
-                    codingPath: decoder.codingPath,
-                    errors: errors
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                let discriminator = try container.decode(
+                    Swift.String.self,
+                    forKey: ._type
                 )
+                switch discriminator {
+                case "conversation.created":
+                    self = .conversation_period_created(try .init(from: decoder))
+                case "conversation.item.added":
+                    self = .conversation_period_item_period_added(try .init(from: decoder))
+                case "conversation.item.created":
+                    self = .conversation_period_item_period_created(try .init(from: decoder))
+                case "conversation.item.deleted":
+                    self = .conversation_period_item_period_deleted(try .init(from: decoder))
+                case "conversation.item.done":
+                    self = .conversation_period_item_period_done(try .init(from: decoder))
+                case "conversation.item.input_audio_transcription.completed":
+                    self = .conversation_period_item_period_input_audio_transcription_period_completed(try .init(from: decoder))
+                case "conversation.item.input_audio_transcription.delta":
+                    self = .conversation_period_item_period_input_audio_transcription_period_delta(try .init(from: decoder))
+                case "conversation.item.input_audio_transcription.failed":
+                    self = .conversation_period_item_period_input_audio_transcription_period_failed(try .init(from: decoder))
+                case "conversation.item.input_audio_transcription.segment":
+                    self = .conversation_period_item_period_input_audio_transcription_period_segment(try .init(from: decoder))
+                case "conversation.item.retrieved":
+                    self = .conversation_period_item_period_retrieved(try .init(from: decoder))
+                case "conversation.item.truncated":
+                    self = .conversation_period_item_period_truncated(try .init(from: decoder))
+                case "error":
+                    self = .error(try .init(from: decoder))
+                case "input_audio_buffer.cleared":
+                    self = .input_audio_buffer_period_cleared(try .init(from: decoder))
+                case "input_audio_buffer.committed":
+                    self = .input_audio_buffer_period_committed(try .init(from: decoder))
+                case "input_audio_buffer.speech_started":
+                    self = .input_audio_buffer_period_speech_started(try .init(from: decoder))
+                case "input_audio_buffer.speech_stopped":
+                    self = .input_audio_buffer_period_speech_stopped(try .init(from: decoder))
+                case "input_audio_buffer.timeout_triggered":
+                    self = .input_audio_buffer_period_timeout_triggered(try .init(from: decoder))
+                case "mcp_list_tools.completed":
+                    self = .mcp_list_tools_period_completed(try .init(from: decoder))
+                case "mcp_list_tools.failed":
+                    self = .mcp_list_tools_period_failed(try .init(from: decoder))
+                case "mcp_list_tools.in_progress":
+                    self = .mcp_list_tools_period_in_progress(try .init(from: decoder))
+                case "output_audio_buffer.cleared":
+                    self = .output_audio_buffer_period_cleared(try .init(from: decoder))
+                case "output_audio_buffer.started":
+                    self = .output_audio_buffer_period_started(try .init(from: decoder))
+                case "output_audio_buffer.stopped":
+                    self = .output_audio_buffer_period_stopped(try .init(from: decoder))
+                case "rate_limits.updated":
+                    self = .rate_limits_period_updated(try .init(from: decoder))
+                case "response.content_part.added":
+                    self = .response_period_content_part_period_added(try .init(from: decoder))
+                case "response.content_part.done":
+                    self = .response_period_content_part_period_done(try .init(from: decoder))
+                case "response.created":
+                    self = .response_period_created(try .init(from: decoder))
+                case "response.done":
+                    self = .response_period_done(try .init(from: decoder))
+                case "response.function_call_arguments.delta":
+                    self = .response_period_function_call_arguments_period_delta(try .init(from: decoder))
+                case "response.function_call_arguments.done":
+                    self = .response_period_function_call_arguments_period_done(try .init(from: decoder))
+                case "response.mcp_call_arguments.delta":
+                    self = .response_period_mcp_call_arguments_period_delta(try .init(from: decoder))
+                case "response.mcp_call_arguments.done":
+                    self = .response_period_mcp_call_arguments_period_done(try .init(from: decoder))
+                case "response.mcp_call.completed":
+                    self = .response_period_mcp_call_period_completed(try .init(from: decoder))
+                case "response.mcp_call.failed":
+                    self = .response_period_mcp_call_period_failed(try .init(from: decoder))
+                case "response.mcp_call.in_progress":
+                    self = .response_period_mcp_call_period_in_progress(try .init(from: decoder))
+                case "response.output_audio_transcript.delta":
+                    self = .response_period_output_audio_transcript_period_delta(try .init(from: decoder))
+                case "response.output_audio_transcript.done":
+                    self = .response_period_output_audio_transcript_period_done(try .init(from: decoder))
+                case "response.output_audio.delta":
+                    self = .response_period_output_audio_period_delta(try .init(from: decoder))
+                case "response.output_audio.done":
+                    self = .response_period_output_audio_period_done(try .init(from: decoder))
+                case "response.output_item.added":
+                    self = .response_period_output_item_period_added(try .init(from: decoder))
+                case "response.output_item.done":
+                    self = .response_period_output_item_period_done(try .init(from: decoder))
+                case "response.output_text.delta":
+                    self = .response_period_output_text_period_delta(try .init(from: decoder))
+                case "response.output_text.done":
+                    self = .response_period_output_text_period_done(try .init(from: decoder))
+                case "session.created":
+                    self = .session_period_created(try .init(from: decoder))
+                case "session.updated":
+                    self = .session_period_updated(try .init(from: decoder))
+                case "transcription_session.created":
+                    self = .transcription_session_period_created(try .init(from: decoder))
+                case "transcription_session.updated":
+                    self = .transcription_session_period_updated(try .init(from: decoder))
+                default:
+                    throw Swift.DecodingError.unknownOneOfDiscriminator(
+                        discriminatorKey: CodingKeys._type,
+                        discriminatorValue: discriminator,
+                        codingPath: decoder.codingPath
+                    )
+                }
             }
             public func encode(to encoder: any Encoder) throws {
-                try self.value1?.encode(to: encoder)
+                switch self {
+                case let .conversation_period_created(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_added(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_created(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_deleted(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_done(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_input_audio_transcription_period_completed(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_input_audio_transcription_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_input_audio_transcription_period_failed(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_input_audio_transcription_period_segment(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_retrieved(value):
+                    try value.encode(to: encoder)
+                case let .conversation_period_item_period_truncated(value):
+                    try value.encode(to: encoder)
+                case let .error(value):
+                    try value.encode(to: encoder)
+                case let .input_audio_buffer_period_cleared(value):
+                    try value.encode(to: encoder)
+                case let .input_audio_buffer_period_committed(value):
+                    try value.encode(to: encoder)
+                case let .input_audio_buffer_period_speech_started(value):
+                    try value.encode(to: encoder)
+                case let .input_audio_buffer_period_speech_stopped(value):
+                    try value.encode(to: encoder)
+                case let .input_audio_buffer_period_timeout_triggered(value):
+                    try value.encode(to: encoder)
+                case let .mcp_list_tools_period_completed(value):
+                    try value.encode(to: encoder)
+                case let .mcp_list_tools_period_failed(value):
+                    try value.encode(to: encoder)
+                case let .mcp_list_tools_period_in_progress(value):
+                    try value.encode(to: encoder)
+                case let .output_audio_buffer_period_cleared(value):
+                    try value.encode(to: encoder)
+                case let .output_audio_buffer_period_started(value):
+                    try value.encode(to: encoder)
+                case let .output_audio_buffer_period_stopped(value):
+                    try value.encode(to: encoder)
+                case let .rate_limits_period_updated(value):
+                    try value.encode(to: encoder)
+                case let .response_period_content_part_period_added(value):
+                    try value.encode(to: encoder)
+                case let .response_period_content_part_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_created(value):
+                    try value.encode(to: encoder)
+                case let .response_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_function_call_arguments_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .response_period_function_call_arguments_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_mcp_call_arguments_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .response_period_mcp_call_arguments_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_mcp_call_period_completed(value):
+                    try value.encode(to: encoder)
+                case let .response_period_mcp_call_period_failed(value):
+                    try value.encode(to: encoder)
+                case let .response_period_mcp_call_period_in_progress(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_audio_transcript_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_audio_transcript_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_audio_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_audio_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_item_period_added(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_item_period_done(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_text_period_delta(value):
+                    try value.encode(to: encoder)
+                case let .response_period_output_text_period_done(value):
+                    try value.encode(to: encoder)
+                case let .session_period_created(value):
+                    try value.encode(to: encoder)
+                case let .session_period_updated(value):
+                    try value.encode(to: encoder)
+                case let .transcription_session_period_created(value):
+                    try value.encode(to: encoder)
+                case let .transcription_session_period_updated(value):
+                    try value.encode(to: encoder)
+                }
             }
         }
         /// Returned when a conversation is created. Emitted right after session creation.
