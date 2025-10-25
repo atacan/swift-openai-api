@@ -129919,8 +129919,6 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/videos/POST/requestBody/content/multipart\/form-data`.
                 case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.CreateVideoBody>)
-                /// - Remark: Generated from `#/paths/videos/POST/requestBody/content/application\/json`.
-                case json(Components.Schemas.CreateVideoBody)
             }
             public var body: Operations.createVideo.Input.Body
             /// Creates a new `Input`.
@@ -130966,8 +130964,6 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/videos/{video_id}/remix/POST/requestBody/content/multipart\/form-data`.
                 case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.CreateVideoRemixBody>)
-                /// - Remark: Generated from `#/paths/videos/{video_id}/remix/POST/requestBody/content/application\/json`.
-                case json(Components.Schemas.CreateVideoRemixBody)
             }
             public var body: Operations.CreateVideoRemix.Input.Body
             /// Creates a new `Input`.
