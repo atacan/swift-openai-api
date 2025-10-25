@@ -20560,10 +20560,10 @@ public enum Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseJson/usage`.
             @frozen public enum usagePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseJson/usage/TranscriptTextUsageTokens`.
-                case TranscriptTextUsageTokens(Components.Schemas.TranscriptTextUsageTokens)
                 /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseJson/usage/TranscriptTextUsageDuration`.
-                case TranscriptTextUsageDuration(Components.Schemas.TranscriptTextUsageDuration)
+                case duration(Components.Schemas.TranscriptTextUsageDuration)
+                /// - Remark: Generated from `#/components/schemas/CreateTranscriptionResponseJson/usage/TranscriptTextUsageTokens`.
+                case tokens(Components.Schemas.TranscriptTextUsageTokens)
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
@@ -20574,10 +20574,10 @@ public enum Components {
                         forKey: ._type
                     )
                     switch discriminator {
-                    case "TranscriptTextUsageTokens", "#/components/schemas/TranscriptTextUsageTokens":
-                        self = .TranscriptTextUsageTokens(try .init(from: decoder))
-                    case "TranscriptTextUsageDuration", "#/components/schemas/TranscriptTextUsageDuration":
-                        self = .TranscriptTextUsageDuration(try .init(from: decoder))
+                    case "duration":
+                        self = .duration(try .init(from: decoder))
+                    case "tokens":
+                        self = .tokens(try .init(from: decoder))
                     default:
                         throw Swift.DecodingError.unknownOneOfDiscriminator(
                             discriminatorKey: CodingKeys._type,
@@ -20588,9 +20588,9 @@ public enum Components {
                 }
                 public func encode(to encoder: any Encoder) throws {
                     switch self {
-                    case let .TranscriptTextUsageTokens(value):
+                    case let .duration(value):
                         try value.encode(to: encoder)
-                    case let .TranscriptTextUsageDuration(value):
+                    case let .tokens(value):
                         try value.encode(to: encoder)
                     }
                 }
