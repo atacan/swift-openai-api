@@ -7,11 +7,13 @@ make regenerate
 As this is a Swift package, you can find the code of the Swift package dependencies in the ".build/checkouts/" directory. Look at that folder when you need to understand how to use the code from the Swift package dependencies.
 
 
-The HTTP products are SwiftOpenaiApiTypes, SwiftOpenaiApi,
-SwiftOpenaiApiURLSession, and SwiftOpenaiApiAsyncHTTPClient. Preserve the separate
+The HTTP products are SwiftOpenaiApiTypes and SwiftOpenaiApi, with package traits
+`URLSession` (default) and `AsyncHTTPClient` (opt-in) gating transport dependencies
+and factories in Sources/SwiftOpenaiApi/. Preserve the separate
 SwiftOpenaiApiRealtimeTypes product, generation configuration, and tests.
-Keep transport imports/dependencies out of core and Types. Shared authentication
-belongs to core; do not edit Authentication/GeneratedSecurity/OperationSecurity.swift.
+Keep transport imports guarded by `#if URLSession` / `#if AsyncHTTPClient` and out of
+Types. Shared authentication belongs to core; do not edit
+Authentication/GeneratedSecurity/OperationSecurity.swift.
 The deprecated Types authentication middleware remains for compatibility.
 
 Both factories use the final specification's named bearer credentials:
@@ -19,7 +21,6 @@ Both factories use the final specification's named bearer credentials:
 ```swift
 import Foundation
 import SwiftOpenaiApi
-import SwiftOpenaiApiURLSession
 let client = Client.urlSession(
     serverURL: URL(string: "https://api.openai.com/v1")!,
     authentication: .credentials(["ApiKeyAuth": .init("YOUR_API_KEY")])
@@ -27,9 +28,9 @@ let client = Client.urlSession(
 ```
 
 ```swift
+// Requires the AsyncHTTPClient trait
 import Foundation
 import SwiftOpenaiApi
-import SwiftOpenaiApiAsyncHTTPClient
 let client = Client.asyncHTTPClient(
     serverURL: URL(string: "https://api.openai.com/v1")!,
     authentication: .credentials(["ApiKeyAuth": .init("YOUR_API_KEY")])
@@ -43,7 +44,7 @@ Use offline validation explicitly:
 
 ```bash
 swift build
-swift test --filter 'ChatCompletionsTests|ResponsesTests|AudioTests|RealtimeTypesTests|URLSessionFactoryTests|AsyncHTTPClientFactoryTests|AuthenticationTests|SwiftOpenaiApiTypesTests'
+swift test --enable-all-traits --filter 'ChatCompletionsTests|ResponsesTests|AudioTests|RealtimeTypesTests|URLSessionFactoryTests|AsyncHTTPClientFactoryTests|AuthenticationTests|SwiftOpenaiApiTypesTests'
 ```
 
 These tests use fixtures or intercept requests before transport invocation.
