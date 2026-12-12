@@ -1,8 +1,8 @@
+#if AsyncHTTPClient
 import Foundation
 import HTTPTypes
 import OpenAPIRuntime
 import SwiftOpenaiApi
-import SwiftOpenaiApiAsyncHTTPClient
 import SwiftOpenaiApiTypes
 import Testing
 
@@ -79,3 +79,4 @@ private struct OfflineResponseMiddleware: ClientMiddleware {
         return (HTTPResponse(status: .ok, headerFields: [.contentType: "application/json"]), HTTPBody(payload))
     }
 }
+#endif
