@@ -27,19 +27,20 @@ discriminator mapping inference (op14). It requires
 
 ## Usage
 
-The package exposes five products: `SwiftOpenaiApiTypes` (HTTP models and API
-protocol), `SwiftOpenaiApi` (transport-independent client and authentication),
-`SwiftOpenaiApiURLSession`, `SwiftOpenaiApiAsyncHTTPClient`, and the separate
-`SwiftOpenaiApiRealtimeTypes` WebSocket models.
+The package exposes three products (`SwiftOpenaiApiTypes`, `SwiftOpenaiApi`, and
+the separate `SwiftOpenaiApiRealtimeTypes` WebSocket models) and two package traits
+on `SwiftOpenaiApi`:
 
-Add the core product and your chosen convenience product to your target. Add
-`SwiftOpenaiApiTypes` if you import models directly. Both factories return the
-same `SwiftOpenaiApi.Client`:
+- `URLSession` (**enabled by default**): adds `Client.urlSession(...)` via `swift-openapi-urlsession` without fetching or compiling SwiftNIO.
+- `AsyncHTTPClient` (opt-in): adds `Client.asyncHTTPClient(...)` via `swift-openapi-async-http-client` (SwiftNIO). Enable via `.package(..., traits: ["AsyncHTTPClient"])` or `traits: [.defaults, "AsyncHTTPClient"]`.
+- Pass `traits: []` for a custom `ClientTransport` with zero transport dependencies.
+
+Add `SwiftOpenaiApi` to your target (and `SwiftOpenaiApiTypes` if you import models
+directly):
 
 ```swift
 import Foundation
 import SwiftOpenaiApi
-import SwiftOpenaiApiURLSession
 
 let client = Client.urlSession(
     serverURL: URL(string: "https://api.openai.com/v1")!,
@@ -47,10 +48,11 @@ let client = Client.urlSession(
 )
 ```
 
+With the `AsyncHTTPClient` trait enabled:
+
 ```swift
 import Foundation
 import SwiftOpenaiApi
-import SwiftOpenaiApiAsyncHTTPClient
 
 let client = Client.asyncHTTPClient(
     serverURL: URL(string: "https://api.openai.com/v1")!,
@@ -78,7 +80,8 @@ The default transports use their shared session/client. When injecting a session
 or HTTP client through the upstream transport configuration, declare and import
 the upstream transport product directly. Your application owns its lifecycle;
 do not invalidate the shared session or shut down the shared HTTP client.
-Transport packages are declared at package level even when using only core.
+Transport dependencies are gated by package traits (`condition: .when(traits:)`), so
+SwiftPM prunes unused transport packages (such as SwiftNIO) when their trait is not enabled.
 
 Factory helpers and shared authentication are preserved by regeneration;
 `Authentication/GeneratedSecurity/OperationSecurity.swift` is regenerated from
@@ -138,7 +141,7 @@ make regenerate        # Transform the original specification, apply overlays, a
 Run the offline suites explicitly:
 
 ```bash
-swift test --filter 'ChatCompletionsTests|ResponsesTests|AudioTests|RealtimeTypesTests|URLSessionFactoryTests|AsyncHTTPClientFactoryTests|AuthenticationTests|SwiftOpenaiApiTypesTests'
+swift test --enable-all-traits --filter 'ChatCompletionsTests|ResponsesTests|AudioTests|RealtimeTypesTests|URLSessionFactoryTests|AsyncHTTPClientFactoryTests|AuthenticationTests|SwiftOpenaiApiTypesTests'
 ```
 
 These suites use captured payloads in
@@ -178,13 +181,13 @@ Add the following to your `Package.swift` file:
 
 ```swift
 dependencies: [
+    // Default trait enables URLSession only (no SwiftNIO).
+    // For AsyncHTTPClient, add: traits: ["AsyncHTTPClient"] (or [.defaults, "AsyncHTTPClient"]).
     .package(url: "https://github.com/atacan/swift-openai-api", from: "5.0.0"),
 ],
 targets: [
     .target(name: "YourTarget", dependencies: [
         .product(name: "SwiftOpenaiApi", package: "swift-openai-api"),
-        .product(name: "SwiftOpenaiApiURLSession", package: "swift-openai-api"),
-        // Or: .product(name: "SwiftOpenaiApiAsyncHTTPClient", package: "swift-openai-api"),
         // Add SwiftOpenaiApiTypes when importing models directly.
     ]),
 ]

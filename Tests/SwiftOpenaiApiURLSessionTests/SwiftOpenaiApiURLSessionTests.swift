@@ -1,9 +1,9 @@
+#if URLSession
 import Foundation
 import HTTPTypes
 import OpenAPIRuntime
 import SwiftOpenaiApi
 import SwiftOpenaiApiTypes
-import SwiftOpenaiApiURLSession
 import Testing
 
 /// All responses are supplied by middleware; these tests never open a connection.
@@ -79,3 +79,4 @@ private struct OfflineResponseMiddleware: ClientMiddleware {
         return (HTTPResponse(status: .ok, headerFields: [.contentType: "application/json"]), HTTPBody(payload))
     }
 }
+#endif
